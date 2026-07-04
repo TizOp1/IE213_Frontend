@@ -1,15 +1,13 @@
 import { useState, useEffect, type ChangeEvent } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom"; // Removed unused 'useParams'
 import { MovieDataService } from "../services/movies";
-import Form from "react-bootstrap/Form"; // Đã bổ sung thẻ Form
+import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
-import Image from "react-bootstrap/Image";
-
-// ... (Phần code định nghĩa type và logic bên dưới giữ nguyên) ...
+// Removed unused 'Image' import completely
 
 type MovieListItem = {
   _id: string;
@@ -34,7 +32,9 @@ const MoviesList = () => {
   const [movies, setMovies] = useState<MovieListItem[]>([]);
   const [searchTitle, setSearchTitle] = useState<string>("");
   const [searchRating, setSearchRating] = useState<string>("All Ratings");
-  const [ratings, setRatings] = useState<string[]>(["All Ratings"]);
+  
+  // Removed 'setRatings' since it was declared but never read
+  const [ratings] = useState<string[]>(["All Ratings"]);
 
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [entriesPerPage, setEntriesPerPage] = useState<number>(0);
@@ -44,6 +44,9 @@ const MoviesList = () => {
     rating: "",
   });
 
+  // NOTE: If you uncomment retrieveRatings in the future, 
+  // you will need to add 'setRatings' back to the useState declaration above.
+  
   // const retrieveRatings = async () => {
   //   try {
   //     const response = await MovieDataService.getRating();
@@ -59,11 +62,6 @@ const MoviesList = () => {
   //   })();
   // }, []);
 
-  // useEffect(() => {
-  //   (async () => {
-  //     await retrieveMovies(currentPage);
-  //   })();
-  // }, [currentPage]);
   const retrieveMovies = async (page: number) => {
     try {
       const response = await MovieDataService.getAll(page);
@@ -86,7 +84,7 @@ const MoviesList = () => {
         await retrieveMovies(currentPage);
       }
     })();
-  }, [currentPage, appliedSearch]); // Hook này chạy khi currentPage hoặc điều kiện tìm kiếm thay đổi
+  }, [currentPage, appliedSearch]);
 
   const onChangeSearchTitle = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchTitle(e.target.value);
@@ -129,6 +127,7 @@ const MoviesList = () => {
       console.error(e);
     }
   };
+
   return (
     <div className="App">
       <Container>
@@ -204,5 +203,4 @@ const MoviesList = () => {
   );
 };
 
-// Đừng quên export component để sử dụng trong App.tsx
 export default MoviesList;
